@@ -10,6 +10,7 @@ export const dbConn = () => {
   if (!db) {
     db = new Database(dbPath);
     db.run("PRAGMA journal_mode = WAL;");
+    db.run("PRAGMA busy_timeout = 5000;");
 
     applySchema(db);
   }
